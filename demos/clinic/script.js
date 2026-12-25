@@ -28,7 +28,7 @@ deptGrid.innerHTML = DEPARTMENTS.map(function (d) {
 
 const doctorGrid = document.getElementById("doctorGrid");
 doctorGrid.innerHTML = DOCTORS.map(function (d) {
-  return '<article class="doctor"><img src="' + d.img + '" alt="' + d.name + ' (fictional demo doctor photo)" loading="lazy">' +
+  return '<article class="doctor"><img src="' + d.img + '" alt="' + d.name + ' (fictional demo doctor photo)" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
     '<div class="doctor-body"><h3>' + d.name + '</h3><p class="spec">' + d.dept + "</p><p>" + d.bio +
     '</p><button data-doctor="' + d.name + '" data-dept="' + d.dept + '">Book with ' + d.name.split(" ")[1] + "</button></div></article>";
 }).join("");

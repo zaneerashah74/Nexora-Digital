@@ -3,17 +3,17 @@ const IMG = "https://images.unsplash.com/photo-";
 const Q = "?w=800&q=80&auto=format&fit=crop";
 const MENU = [
   { id: 1, name: "Charred Burrata & Tomatoes", cat: "starters", desc: "Creamy burrata, heirloom tomatoes, basil oil, grilled sourdough.", price: 12, tag: "Vegetarian", img: IMG + "1546069901-ba9599a7e63c" + Q },
-  { id: 2, name: "Ember Chicken Wings", cat: "starters", desc: "Smoked chilli glaze, garlic yoghurt, spring onion.", price: 11, tag: "Spicy", img: IMG + "1504674900247-0877df9cc836" + Q },
-  { id: 3, name: "Garden Grain Bowl", cat: "starters", desc: "Quinoa, roasted vegetables, greens, tahini-lemon dressing.", price: 13, tag: "Vegan", img: IMG + "1546069901-ba9599a7e63c" + Q },
+  { id: 2, name: "Ember Chicken Wings", cat: "starters", desc: "Smoked chilli glaze, garlic yoghurt, spring onion.", price: 11, tag: "Spicy", img: IMG + "1598103442097-8b74394b95c6" + Q },
+  { id: 3, name: "Garden Grain Bowl", cat: "starters", desc: "Quinoa, roasted vegetables, greens, tahini-lemon dressing.", price: 13, tag: "Vegan", img: IMG + "1512621776951-a57141f2eefd" + Q },
   { id: 4, name: "Wood-Fired Margherita", cat: "pizza", desc: "San Marzano tomato, fior di latte, basil, cold-pressed olive oil.", price: 16, tag: "Wood-fired", img: IMG + "1565299624946-b28f40a0ae38" + Q },
-  { id: 5, name: "Smoked Pepperoni Pizza", cat: "pizza", desc: "Pepperoni, mozzarella, hot honey, oregano.", price: 19, tag: "House favourite*", img: IMG + "1565299624946-b28f40a0ae38" + Q },
-  { id: 6, name: "Grilled Chicken Plate", cat: "mains", desc: "Char-grilled chicken, herbed rice, charred lemon, house sauce.", price: 21, tag: "Grill", img: IMG + "1504674900247-0877df9cc836" + Q },
-  { id: 7, name: "Olive Oil Salmon", cat: "mains", desc: "Pan-seared salmon, fennel, citrus, green olive salsa.", price: 26, tag: "Seafood", img: IMG + "1414235077428-338989a2e8c0" + Q },
-  { id: 8, name: "Wild Mushroom Pasta", cat: "mains", desc: "Hand-cut pasta, mushrooms, parmesan, thyme butter.", price: 18, tag: "Vegetarian", img: IMG + "1555396273-367ea4eb4db5" + Q },
-  { id: 9, name: "Burnt Basque Cheesecake", cat: "desserts", desc: "Caramelised top, macerated berries.", price: 9, tag: "Baked daily*", img: IMG + "1552566626-52f8b828add9" + Q },
-  { id: 10, name: "Dark Chocolate Fondant", cat: "desserts", desc: "Molten centre, vanilla bean gelato.", price: 10, tag: "Warm", img: IMG + "1414235077428-338989a2e8c0" + Q },
-  { id: 11, name: "Citrus Mint Cooler", cat: "drinks", desc: "Orange, lime, mint, sparkling water.", price: 6, tag: "Zero proof", img: IMG + "1517248135467-4c7edcad34c4" + Q },
-  { id: 12, name: "Single-Origin Espresso", cat: "drinks", desc: "Double shot, rotating demo roast.", price: 4, tag: "Coffee", img: IMG + "1552566626-52f8b828add9" + Q }
+  { id: 5, name: "Smoked Pepperoni Pizza", cat: "pizza", desc: "Pepperoni, mozzarella, hot honey, oregano.", price: 19, tag: "House favourite*", img: IMG + "1628840042765-356cda07504e" + Q },
+  { id: 6, name: "Grilled Chicken Plate", cat: "mains", desc: "Char-grilled chicken, herbed rice, charred lemon, house sauce.", price: 21, tag: "Grill", img: IMG + "1598103442097-8b74394b95c6" + Q },
+  { id: 7, name: "Olive Oil Salmon", cat: "mains", desc: "Pan-seared salmon, fennel, citrus, green olive salsa.", price: 26, tag: "Seafood", img: IMG + "1467003909585-2f8a72700288" + Q },
+  { id: 8, name: "Wild Mushroom Pasta", cat: "mains", desc: "Hand-cut pasta, mushrooms, parmesan, thyme butter.", price: 18, tag: "Vegetarian", img: IMG + "1621996346565-e3dbc646d9a9" + Q },
+  { id: 9, name: "Burnt Basque Cheesecake", cat: "desserts", desc: "Caramelised top, macerated berries.", price: 9, tag: "Baked daily*", img: IMG + "1533134242443-d4fd215305ad" + Q },
+  { id: 10, name: "Dark Chocolate Fondant", cat: "desserts", desc: "Molten centre, vanilla bean gelato.", price: 10, tag: "Warm", img: IMG + "1551024506-0bccd828d307" + Q },
+  { id: 11, name: "Citrus Mint Cooler", cat: "drinks", desc: "Orange, lime, mint, sparkling water.", price: 6, tag: "Zero proof", img: IMG + "1553530666-ba11a7da3888" + Q },
+  { id: 12, name: "Single-Origin Espresso", cat: "drinks", desc: "Double shot, rotating demo roast.", price: 4, tag: "Coffee", img: IMG + "1509042239860-f550ce710b93" + Q }
 ];
 
 const grid = document.getElementById("menuGrid");
@@ -31,7 +31,7 @@ function renderMenu() {
       (!q || (d.name + " " + d.desc + " " + d.tag).toLowerCase().includes(q));
   });
   grid.innerHTML = items.map(function (d) {
-    return '<article class="dish"><img src="' + d.img + '" alt="' + d.name + ' (demo photo)" loading="lazy">' +
+    return '<article class="dish"><img src="' + d.img + '" alt="' + d.name + ' (demo photo)" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
       '<div class="dish-body"><span class="tag">' + d.tag + "</span><h3>" + d.name + "</h3><p>" + d.desc + "</p>" +
       '<div class="dish-meta"><span class="price">' + money(d.price) + '</span>' +
       '<button class="add-btn" data-add="' + d.id + '">Add +</button></div></div></article>';

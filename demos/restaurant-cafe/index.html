@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Olive (Demo) — Restaurant &amp; Café Website Demo | Nexora Digital</title>
+<meta name="description" content="Fictional restaurant and café demo website with searchable menu, order builder and table reservations. Built by Nexora Digital for portfolio demonstration.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="note">DEMO WEBSITE — Ember &amp; Olive is a fictional restaurant for portfolio demonstration. No real orders or reservations are taken.</div>
+<header class="site-header">
+  <a class="brand" href="#top">EMBER<span>&amp;</span>OLIVE</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+  <nav id="nav" class="nav" aria-label="Main navigation">
+    <a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a>
+    <button class="cart-btn" id="cartOpen" aria-haspopup="dialog">🧺 Order <span class="cart-count" id="cartCount">0</span></button>
+    <a class="btn btn-fire" href="#reserve">Reserve a Table</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80&auto=format&fit=crop" alt="Warmly lit restaurant table setting (demo photo)">
+  <div class="hero-overlay reveal">
+    <p class="kicker">Fictional demo restaurant · Wood-fired kitchen</p>
+    <h1>Fire-kissed.<br>Season-led.<br><span>Unforgettable.</span></h1>
+    <p>Browse the demo menu, build an order, and reserve a table — a working taste of a restaurant website by Nexora Digital.</p>
+    <div class="hero-cta"><a class="btn btn-fire" href="#menu">Explore the Menu</a><a class="btn btn-ghost" href="#reserve">Book a Table</a></div>
+  </div>
+</section>
+
+<section id="menu" class="section reveal">
+  <div class="section-head">
+    <div><p class="kicker dark">Eat &amp; Drink</p><h2>The Menu <span class="demo-tag">Demo prices</span></h2></div>
+    <label class="search">🔍 <span class="sr-only">Search menu</span><input type="search" id="menuSearch" placeholder="Search dishes…"></label>
+  </div>
+  <div class="filters" role="group" aria-label="Menu categories">
+    <button class="chip active" data-cat="all">All</button>
+    <button class="chip" data-cat="starters">Starters</button>
+    <button class="chip" data-cat="mains">Mains</button>
+    <button class="chip" data-cat="pizza">Pizza &amp; Grill</button>
+    <button class="chip" data-cat="desserts">Desserts</button>
+    <button class="chip" data-cat="drinks">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="empty" id="menuEmpty" hidden>No dishes match your search. Try another word or category.</p>
+</section>
+
+<section id="gallery" class="section dark-section reveal">
+  <p class="kicker">Gallery</p><h2>Around the table</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80&auto=format&fit=crop" alt="Restaurant dining room">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000&q=80&auto=format&fit=crop" alt="Plated main course">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=80&auto=format&fit=crop" alt="Guests sharing dishes">
+    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=80&auto=format&fit=crop" alt="Café interior with warm lighting">
+  </div>
+</section>
+
+<section id="reserve" class="section reserve reveal">
+  <div>
+    <p class="kicker dark">Reservations — Demo</p>
+    <h2>Reserve your table</h2>
+    <p>Try the working reservation flow. Your demo reservation is saved only in your browser — nothing is sent to any restaurant.</p>
+    <div id="visit" class="visit-card">
+      <h3>Visit (fictional)</h3>
+      <p>📍 12 Olive Lane, Demo District<br>🕐 Mon–Thu 11am–10pm · Fri–Sun 11am–11pm<br>📞 +00 000 0000 (demo)</p>
+    </div>
+  </div>
+  <form id="reserveForm" novalidate>
+    <label>Your name *<input name="name" required autocomplete="name" placeholder="e.g. Ali Raza"></label>
+    <label>Phone *<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></label>
+    <div class="row">
+      <label>Date *<input type="date" name="date" id="resDate" required></label>
+      <label>Time *<select name="time" required><option value="">Select…</option><option>12:00</option><option>13:30</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></label>
+    </div>
+    <div class="row">
+      <label>Guests *<select name="guests" required><option value="">Select…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
+      <label>Seating<select name="seating"><option>Indoor</option><option>Terrace</option><option>Bar counter</option><option>No preference</option></select></label>
+    </div>
+    <label>Special requests<textarea name="notes" rows="2" placeholder="Birthday, window seat, allergies… (optional)"></textarea></label>
+    <p class="form-error" id="resError" role="alert" aria-live="polite"></p>
+    <button class="btn btn-fire full" type="submit">Confirm Demo Reservation</button>
+    <div class="confirmation" id="resConfirmation" hidden aria-live="polite"></div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p class="brand">EMBER<span>&amp;</span>OLIVE</p>
+  <p>Demo website built by Nexora Digital — fictional business for portfolio demonstration.</p>
+  <p><a href="../../website/index.html">← Back to Nexora Digital</a> · <a href="#menu">Menu</a> · <a href="#reserve">Reserve (Demo)</a></p>
+  <p class="fine">Photos: Unsplash. No real restaurant, customers, reviews or results are represented.</p>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer-head"><h2 id="cartTitle">Your Order <span class="demo-tag">Demo</span></h2><button id="cartClose" aria-label="Close order panel">✕</button></div>
+  <div id="cartItems"></div>
+  <p class="empty" id="cartEmpty">Your order is empty — add something delicious from the menu.</p>
+  <div class="cart-summary" id="cartSummary" hidden>
+    <p><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></p>
+    <p><span>Demo service (5%)</span><strong id="cartService">$0.00</strong></p>
+    <p class="total"><span>Total</span><strong id="cartTotal">$0.00</strong></p>
+    <label>Order type<select id="orderType"><option>Dine-in</option><option>Takeaway</option><option>Delivery (demo)</option></select></label>
+    <button class="btn btn-fire full" id="placeOrder">Place Demo Order</button>
+    <div class="confirmation" id="orderConfirmation" hidden aria-live="polite"></div>
+  </div>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Lumière (Demo) — Luxury Salon Website Demo | Nexora Digital</title>
+<meta name="description" content="Fictional luxury salon demo website with services, stylists, gallery and online booking. Built by Nexora Digital for portfolio demonstration.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="note">✦ DEMO WEBSITE — Maison Lumière is a fictional salon created for portfolio demonstration. No real bookings are taken. ✦</div>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Maison Lumière home">Maison <em>Lumière</em></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+  <nav id="nav" class="nav" aria-label="Main navigation">
+    <a href="#services">Services</a><a href="#stylists">Stylists</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a>
+    <a class="btn btn-gold" href="#booking">Book Appointment</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text reveal">
+    <p class="eyebrow">Demo · Fictional Luxury Salon</p>
+    <h1>Beauty, composed<br>like <em>poetry.</em></h1>
+    <p class="lead">Hair couture, skin rituals and bridal artistry in a calm, golden space — a demonstration of what your salon website could feel like.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#booking">Book Online</a>
+      <a class="btn btn-outline" href="#" aria-label="WhatsApp demo placeholder">WhatsApp Us (Demo)</a>
+    </div>
+    <p class="hero-note">Tue–Sun · 10am–8pm · Fictional address for demo purposes</p>
+  </div>
+  <div class="hero-img reveal">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format&fit=crop" alt="Elegant salon interior with styling chairs (demo photo)">
+    <div class="hero-card"><strong>Online Booking</strong><span>Pick a service, date &amp; time in under a minute.</span></div>
+  </div>
+</section>
+
+<section id="services" class="section reveal">
+  <p class="eyebrow center">Menu of Services</p>
+  <h2 class="center">Services &amp; Prices <span class="demo-tag">Demo prices</span></h2>
+  <div class="service-grid" id="serviceGrid"></div>
+</section>
+
+<section id="stylists" class="section alt reveal">
+  <p class="eyebrow center">The Demo Team</p>
+  <h2 class="center">Meet Our Stylists <span class="demo-tag">Fictional</span></h2>
+  <div class="stylist-grid">
+    <article class="stylist"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800&q=80&auto=format&fit=crop" alt="Demo stylist portrait placeholder"><h3>Aria Vale</h3><p>Creative Director · Colour &amp; Balayage</p></article>
+    <article class="stylist"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80&auto=format&fit=crop" alt="Makeup artistry demo photo"><h3>Sofia Noor</h3><p>Bridal &amp; Makeup Artist</p></article>
+    <article class="stylist"><img src="https://images.unsplash.com/photo-1526045478516-99145907023c?w=800&q=80&auto=format&fit=crop" alt="Hair styling demo photo"><h3>Lena Hart</h3><p>Precision Cuts &amp; Styling</p></article>
+  </div>
+</section>
+
+<section id="gallery" class="section reveal">
+  <p class="eyebrow center">Gallery</p><h2 class="center">Inside the Maison</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1000&q=80&auto=format&fit=crop" alt="Salon styling stations">
+    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1000&q=80&auto=format&fit=crop" alt="Makeup application close-up">
+    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=1000&q=80&auto=format&fit=crop" alt="Portrait with styled hair">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1000&q=80&auto=format&fit=crop" alt="Salon interior wide view">
+  </div>
+</section>
+
+<section id="booking" class="section booking reveal">
+  <div class="booking-copy">
+    <p class="eyebrow">Online Booking — Demo</p>
+    <h2>Reserve your chair</h2>
+    <p>Try the working booking flow: choose a service, date and time. Your demo booking is saved only in your browser (localStorage) — nothing is sent anywhere.</p>
+    <ul class="ticks"><li>Instant on-screen confirmation</li><li>Date &amp; time validation</li><li>Saved bookings listed below the form</li></ul>
+  </div>
+  <form id="bookingForm" novalidate>
+    <label>Your name *<input name="name" required autocomplete="name" placeholder="e.g. Ayesha Khan"></label>
+    <label>Phone / WhatsApp *<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></label>
+    <label>Service *<select name="service" id="serviceSelect" required><option value="">Select a service…</option></select></label>
+    <label>Preferred stylist<select name="stylist"><option>First available</option><option>Aria Vale</option><option>Sofia Noor</option><option>Lena Hart</option></select></label>
+    <div class="row">
+      <label>Date *<input type="date" name="date" id="dateInput" required></label>
+      <label>Time *<select name="time" required><option value="">Select…</option><option>10:00</option><option>11:30</option><option>13:00</option><option>15:00</option><option>16:30</option><option>18:00</option><option>19:30</option></select></label>
+    </div>
+    <label>Notes<textarea name="notes" rows="2" placeholder="Anything we should know? (optional)"></textarea></label>
+    <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+    <button class="btn btn-gold full" type="submit">Confirm Demo Booking</button>
+    <div class="confirmation" id="confirmation" hidden aria-live="polite"></div>
+    <div id="savedBookings"></div>
+  </form>
+</section>
+
+<section id="faq" class="section alt reveal">
+  <p class="eyebrow center">Questions</p><h2 class="center">Frequently Asked</h2>
+  <div class="faq">
+    <div class="faq-item"><button aria-expanded="false">How does online booking work?<span>+</span></button><div class="faq-body" hidden><p>Choose a service, date and time above and confirm. In this demo, the booking is stored in your browser only and shown back to you as a confirmation summary.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Can I reschedule?<span>+</span></button><div class="faq-body" hidden><p>In a live salon website, rescheduling could be handled by phone/WhatsApp or a manage-booking link. This fictional demo does not process real appointments.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Are these prices real?<span>+</span></button><div class="faq-body" hidden><p>No — all names, prices and people on this page are fictional demo content for portfolio demonstration.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Do you offer bridal packages?<span>+</span></button><div class="faq-body" hidden><p>The demo service menu includes a bridal package to show how packages can be presented. A real salon would list its own packages here.</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="brand">Maison <em>Lumière</em></p>
+  <p>Demo website built by Nexora Digital — fictional business for portfolio demonstration.</p>
+  <p><a href="../../website/index.html">← Back to Nexora Digital</a> · <a href="#booking">Book (Demo)</a> · <a href="#" aria-label="WhatsApp demo placeholder">WhatsApp (Demo placeholder)</a></p>
+  <p class="fine">Photos: Unsplash. No real salon, clients, reviews or results are represented.</p>
+</footer>
+<a class="wa-float" href="#" aria-label="WhatsApp demo placeholder">💬<span>WhatsApp (Demo)</span></a>
+<script src="script.js"></script>
+</body>
+</html>

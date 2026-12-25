@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCare Clinic (Demo) — Clinic Website Demo | Nexora Digital</title>
+<meta name="description" content="Fictional clinic demo website with departments, doctors and online appointment booking. Built by Nexora Digital for portfolio demonstration. Not real medical advice.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="note">DEMO WEBSITE — NovaCare Clinic is fictional, for portfolio demonstration. This site gives no medical advice and takes no real appointments.</div>
+<header class="site-header">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✚</span> NovaCare <small>Clinic · Demo</small></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+  <nav id="nav" class="nav" aria-label="Main navigation">
+    <a href="#departments">Departments</a><a href="#doctors">Doctors</a><a href="#services">Services</a><a href="#faq">FAQ</a>
+    <a class="btn btn-teal" href="#appointment">Book Appointment</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text reveal">
+    <p class="eyebrow">Fictional demo clinic</p>
+    <h1>Care that starts<br>with a <span>simple booking.</span></h1>
+    <p class="lead">Departments, doctor profiles and a working appointment flow with time slots — a demonstration of a modern clinic website by Nexora Digital.</p>
+    <div class="hero-cta"><a class="btn btn-teal" href="#appointment">Book an Appointment</a><a class="btn btn-outline" href="#departments">View Departments</a></div>
+    <div class="hero-stats" aria-label="Demo information">
+      <div><strong>6</strong><span>Demo departments</span></div>
+      <div><strong>6</strong><span>Fictional doctors</span></div>
+      <div><strong>7 days</strong><span>Demo slot picker</span></div>
+    </div>
+  </div>
+  <div class="hero-img reveal">
+    <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1200&q=80&auto=format&fit=crop" alt="Doctor consulting with a patient (demo photo)">
+    <div class="hero-card">🗓️ <div><strong>Next demo slots</strong><span>Pick a department, doctor, date &amp; time below.</span></div></div>
+  </div>
+</section>
+
+<div class="emergency" role="alert">
+  <strong>⚠ Emergency notice (demo):</strong> This is a fictional demonstration website — it is <u>not</u> a real clinic and provides <u>no</u> medical advice. In a real emergency, contact your local emergency services or nearest hospital immediately.
+</div>
+
+<section id="departments" class="section reveal">
+  <p class="eyebrow">Departments</p><h2>Find the right department <span class="demo-tag">Demo</span></h2>
+  <div class="dept-grid" id="deptGrid"></div>
+</section>
+
+<section id="doctors" class="section alt reveal">
+  <p class="eyebrow">Our Demo Team</p><h2>Meet the doctors <span class="demo-tag">Fictional</span></h2>
+  <div class="doctor-grid" id="doctorGrid"></div>
+</section>
+
+<section id="services" class="section reveal">
+  <p class="eyebrow">Health Services</p><h2>Services we demonstrate</h2>
+  <div class="service-grid">
+    <article class="service"><span aria-hidden="true">🩺</span><h3>General Consultation</h3><p>Everyday health concerns, check-ups and referrals (demo description).</p></article>
+    <article class="service"><span aria-hidden="true">🧪</span><h3>Lab &amp; Diagnostics</h3><p>Sample collection and test-report workflows a real clinic could offer online.</p></article>
+    <article class="service"><span aria-hidden="true">💉</span><h3>Vaccination</h3><p>Child and adult immunisation scheduling shown as a demo service.</p></article>
+    <article class="service"><span aria-hidden="true">🦷</span><h3>Dental Care</h3><p>Check-ups, cleaning and cosmetic dentistry enquiry flow.</p></article>
+    <article class="service"><span aria-hidden="true">👁️</span><h3>Eye Care</h3><p>Vision screening and specialist consultation booking.</p></article>
+    <article class="service"><span aria-hidden="true">🏃</span><h3>Physiotherapy</h3><p>Rehabilitation sessions with recurring appointment options.</p></article>
+  </div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1000&q=80&auto=format&fit=crop" alt="Medical professional with tablet (demo photo)">
+    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000&q=80&auto=format&fit=crop" alt="Clinician reviewing digital records (demo photo)">
+    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1000&q=80&auto=format&fit=crop" alt="Doctor portrait (demo photo)">
+  </div>
+</section>
+
+<section id="appointment" class="section booking reveal">
+  <div>
+    <p class="eyebrow">Appointment Booking — Demo</p>
+    <h2>Book in four steps</h2>
+    <ol class="steps">
+      <li>Choose a department</li><li>Pick a doctor</li><li>Select a date &amp; time slot</li><li>Confirm — saved in your browser only</li>
+    </ol>
+    <p class="note">Demo only: no real appointment is created, no data leaves your device, and this is not medical advice.</p>
+    <div id="savedAppointments"></div>
+  </div>
+  <form id="apptForm" novalidate>
+    <label>Patient name *<input name="name" required autocomplete="name" placeholder="e.g. Fatima Ahmed"></label>
+    <label>Phone *<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></label>
+    <div class="row">
+      <label>Department *<select name="department" id="deptSelect" required><option value="">Select…</option></select></label>
+      <label>Doctor *<select name="doctor" id="doctorSelect" required><option value="">Select department first…</option></select></label>
+    </div>
+    <label>Date *<input type="date" name="date" id="apptDate" required></label>
+    <fieldset class="slots-field">
+      <legend>Available time slots * <span class="demo-tag">Demo</span></legend>
+      <div class="slots" id="slotGrid"><p class="note">Choose a doctor and date to see demo slots.</p></div>
+    </fieldset>
+    <label>Reason for visit<textarea name="reason" rows="2" placeholder="Briefly describe (optional, demo only — do not enter real medical details)"></textarea></label>
+    <p class="form-error" id="apptError" role="alert" aria-live="polite"></p>
+    <button class="btn btn-teal full" type="submit">Confirm Demo Appointment</button>
+    <div class="confirmation" id="apptConfirmation" hidden aria-live="polite"></div>
+  </form>
+</section>
+
+<section id="faq" class="section alt reveal">
+  <p class="eyebrow">Questions</p><h2>Frequently asked</h2>
+  <div class="faq">
+    <div class="faq-item"><button aria-expanded="false">Is NovaCare Clinic real?<span>+</span></button><div class="faq-body" hidden><p>No. NovaCare Clinic, its doctors and departments are fictional, created by Nexora Digital purely to demonstrate a clinic website. It provides no medical advice.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">How does demo booking work?<span>+</span></button><div class="faq-body" hidden><p>Pick a department, doctor, date and time slot, then confirm. The appointment is stored in your browser's localStorage and shown back to you — nothing is sent anywhere.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">What should I do in an emergency?<span>+</span></button><div class="faq-body" hidden><p>Do not use this demo site. Contact your local emergency number or go to your nearest hospital immediately.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Can a real clinic use a site like this?<span>+</span></button><div class="faq-body" hidden><p>Yes — the layout, department/doctor directory and slot booking flow can be adapted with a real clinic's own information, schedules and policies.</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="brand"><span class="brand-mark" aria-hidden="true">✚</span> NovaCare Clinic <small>Demo</small></p>
+  <p>Demo website built by Nexora Digital — fictional business for portfolio demonstration.</p>
+  <p><a href="../../website/index.html">← Back to Nexora Digital</a> · <a href="#appointment">Book Appointment (Demo)</a> · <a href="#faq">FAQ</a></p>
+  <p class="fine">Photos: Unsplash. Not a real clinic; no medical advice, patients, reviews or results are represented.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

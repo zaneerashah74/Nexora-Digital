@@ -21,10 +21,13 @@ jobs:
               if [ -n "$inner" ]; then cp -a "$(dirname "$inner")/." /tmp/site/; fi
             fi
             cp -a /tmp/site/. .
-            rm -f nexora-deploy.zip
+            rm -f nexora-deploy.zip .github/workflows/fix-links.yml
+            sed -i 's|\.\./demos/|demos/|g' index.html
+            sed -i 's|https://zaneera.netlify.app/|https://zaneerashah74.github.io/Zaneera-Portfolio/|g' index.html
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Extract Nexora Digital website" || exit 0
+            git commit -m "Redeploy Nexora Digital website" || exit 0
+            git pull --rebase origin main || true
             git push
           fi
